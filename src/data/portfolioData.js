@@ -53,6 +53,8 @@ export const projectsData = [
     platforms: ['Android (Play Store)', 'iOS (App Store)'],
     accent: '#10b981',
     website: 'https://appli.global',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.apptinnovation.appli',
+    appStoreUrl: 'https://apps.apple.com/in/app/appli-college-applications/id6738323047',
     tagline:
       'Mobile-first common college application platform with AI-powered career matching, DigiLocker readiness, and end-to-end admissions.',
     productOverview:
@@ -100,6 +102,8 @@ export const projectsData = [
     platforms: ['Android (Play Store)', 'iOS (App Store)', 'Internal CRM & Doctor Apps'],
     accent: '#06b6d4',
     website: 'https://traya.health',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.traya.prod',
+    appStoreUrl: 'https://apps.apple.com/in/app/traya-hair-loss-solutions/id1662943113',
     tagline:
       'High-scale HealthTech ecosystem combining Ayurveda, Dermatology, and Nutrition across Consumer (1M+ MAU), Doctors, and Starfleet CRM apps.',
     productOverview:
@@ -147,6 +151,8 @@ export const projectsData = [
     platforms: ['Android (Play Store)', 'iOS (App Store)', 'Node.js Backend'],
     accent: '#8b5cf6',
     website: 'https://floatr.in',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.floatr.personal',
+    appStoreUrl: 'https://apps.apple.com/in/app/floatr-mutual-fund-nps-gold/id1620658323',
     tagline:
       'All-in-one personal finance & employee financial wellness platform for digital gold, fixed deposits, automated budgeting, and prepaid cards.',
     productOverview:

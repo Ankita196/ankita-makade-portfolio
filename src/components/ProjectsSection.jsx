@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Layers,
+  Play,
   Smartphone,
   X,
 } from 'lucide-react';
@@ -102,22 +103,50 @@ export default function ProjectsSection({ selectedProject, onSelectProject }) {
                   onClick={() => onSelectProject(project)}
                 >
                   <Layers size={15} />
-                  <span>Full Case Study</span>
+                  <span>Case Study</span>
                 </button>
 
-                {project.website ? (
-                  <a
-                    href={project.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn--secondary btn--sm"
-                  >
-                    <span>Product Site</span>
-                    <ExternalLink size={14} />
-                  </a>
-                ) : (
-                  <span className="project-period">{project.platforms.join(' • ')}</span>
-                )}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  {project.playStoreUrl && (
+                    <a
+                      href={project.playStoreUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--secondary btn--sm"
+                      title={`Open ${project.shortName} on Google Play Store`}
+                    >
+                      <Play size={13} />
+                      <span>Play Store</span>
+                    </a>
+                  )}
+                  {project.appStoreUrl && (
+                    <a
+                      href={project.appStoreUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--secondary btn--sm"
+                      title={`Open ${project.shortName} on Apple App Store`}
+                    >
+                      <Smartphone size={13} />
+                      <span>App Store</span>
+                    </a>
+                  )}
+                  {project.website && (
+                    <a
+                      href={project.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--secondary btn--sm"
+                      title={`Visit ${project.shortName} website`}
+                    >
+                      <span>Site</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
+                  {!project.playStoreUrl && !project.appStoreUrl && !project.website && (
+                    <span className="project-period">{project.platforms.join(' • ')}</span>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -195,17 +224,48 @@ export default function ProjectsSection({ selectedProject, onSelectProject }) {
               </div>
             </div>
 
-            {selectedProject.website && (
-              <div className="modal-section">
-                <a
-                  href={selectedProject.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn--primary btn--sm"
-                >
-                  <span>Visit {selectedProject.shortName} Website</span>
-                  <ExternalLink size={15} />
-                </a>
+            {(selectedProject.playStoreUrl ||
+              selectedProject.appStoreUrl ||
+              selectedProject.website) && (
+              <div
+                className="modal-section"
+                style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
+              >
+                {selectedProject.playStoreUrl && (
+                  <a
+                    href={selectedProject.playStoreUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--primary btn--sm"
+                  >
+                    <Play size={14} />
+                    <span>Google Play Store</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
+                {selectedProject.appStoreUrl && (
+                  <a
+                    href={selectedProject.appStoreUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--secondary btn--sm"
+                  >
+                    <Smartphone size={14} />
+                    <span>Apple App Store</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
+                {selectedProject.website && (
+                  <a
+                    href={selectedProject.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--secondary btn--sm"
+                  >
+                    <span>Visit {selectedProject.shortName} Website</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
             )}
           </div>

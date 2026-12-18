@@ -4,8 +4,10 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Mail,
   MapPin,
+  Play,
   Smartphone,
 } from 'lucide-react';
 import { profileData, projectsData } from '../data/portfolioData';
@@ -139,6 +141,35 @@ export default function Hero({ onSelectProject }) {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  {activeApp.playStoreUrl && (
+                    <a
+                      href={activeApp.playStoreUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--secondary btn--sm"
+                      style={{ flex: 1 }}
+                    >
+                      <Play size={13} />
+                      <span>Play Store</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {activeApp.appStoreUrl && (
+                    <a
+                      href={activeApp.appStoreUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--secondary btn--sm"
+                      style={{ flex: 1 }}
+                    >
+                      <Smartphone size={13} />
+                      <span>App Store</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
                 </div>
 
                 <button
